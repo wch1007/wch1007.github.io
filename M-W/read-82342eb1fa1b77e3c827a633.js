@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const config = {"id":"b200f3fff7202e6f6aaed050","salt":"hZT7Ucu/DTKdyWqt19+BThpcKm8OVrSi","rounds":2100000,"box":"U0bGdfjI4hyZyEx4sPTGNybVJ1RrOyuVCfKz6znq65r1Yex+CTRbUcMDXAnCZgbb1zKWUSv46DJyX+pI","length":19826076,"parts":13,"size":1572864,"device":"46796a572534455782d43282"};
+  const config = {"id":"82342eb1fa1b77e3c827a633","salt":"+tFL9OKqlUv5Htap6CrLWoXsWNIZOHR3","rounds":2100000,"box":"2J6Ueet51Cg/tN97awfWFann3avGJ7qWYpgXmUNRQ0QxMocXxS/v2dc0hVq01W9RzCvbYwT72Ggu0aBH","length":21021935,"parts":14,"size":1572864,"device":"46796a572534455782d43282"};
   const form = document.querySelector('form');
   const field = document.getElementById('secret');
   const keep = document.getElementById('keep');
