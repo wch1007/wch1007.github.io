@@ -10,7 +10,7 @@
 <title>M &amp; W · 一封信</title>
 <link rel="icon" href="seal.webp">
 <style>
-@font-face{font-family:Ink;src:url(hand.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Ink;src:url(hand-v2.woff2) format('woff2');font-display:swap}
 *{box-sizing:border-box}
 :root{--ink:#264635;--hand:Ink,"Kaiti SC",KaiTi,serif;--wax:#852f2d;--fold:url(paper.webp);background:#102b1b}
 body{margin:0;color:var(--ink);font-family:var(--hand);-webkit-font-smoothing:antialiased}
@@ -34,16 +34,18 @@ form:before,form:after{height:clamp(72px,18vw,96px);clip-path:polygon(0 0,100% 0
 form:before{background:#b2906070;transform:translateY(2px)}
 form:after{background:var(--fold) center/380px,linear-gradient(#fff5e1,#ead5b4);background-blend-mode:multiply}
 .wax{position:absolute;left:50%;width:clamp(62px,16vw,80px);transform:translate(-50%,-60%);top:clamp(72px,18vw,96px);z-index:1;filter:drop-shadow(2px 4px 3px #4f261c59);transition:.5s}
-h2{font:400 clamp(18px,4.9vw,26px)/1.7 var(--hand);letter-spacing:.035em;white-space:nowrap;margin:10px -8% 22px}
+h2{font:400 clamp(18px,4.9vw,26px)/1.7 var(--hand);letter-spacing:.035em;white-space:nowrap;margin:10px -8% 15px}
+.hint{display:flex;align-items:center;justify-content:center;gap:10px;font:400 clamp(15px,4.15vw,18px)/1.7 var(--hand);color:#80543e;letter-spacing:.06em;margin:0 -5% 8px}
+.hint:before,.hint:after{content:'';width:22px;height:1px;background:#bd92637d}
 .field{display:flex;align-items:center;border-bottom:1px solid #ab9068;gap:4px;transition:.25s}
 .field:focus-within{border-color:var(--ink);box-shadow:0 1px var(--ink)}
 input,button{color:inherit;font:inherit;-webkit-tap-highlight-color:transparent}
-input[type=password]{border:0;outline:none;background:none;font:18px/1.8 system-ui;letter-spacing:3px;min-width:0;flex:1;height:48px;padding:0 3px}
+input[type=password]{border:0;outline:none;background:none;font:18px/1.8 system-ui;letter-spacing:.38em;min-width:0;flex:1;height:48px;padding:0 3px}
 input::placeholder{font:17px/1.8 var(--hand);letter-spacing:.06em;color:#796f5d;opacity:1}
 button{cursor:pointer;width:45px;height:45px;border:0;background:none;display:grid;place-items:center;padding:0}
 button svg{transition:transform .32s;width:33px;height:22px}
 button:hover svg,button:focus-visible svg{transform:translateX(4px)}
-label{display:inline-flex;gap:7px;align-items:center;color:#635843;cursor:pointer;font-size:15px;min-height:42px;margin-top:7px}
+label[hidden]{display:none}label{display:inline-flex;gap:7px;align-items:center;color:#635843;cursor:pointer;font-size:15px;min-height:42px;margin-top:7px}
 input[type=checkbox]{margin:0;accent-color:#385742;height:15px;width:15px}
 p{line-height:1.45;font-size:15px;margin:0;color:var(--wax);min-height:1.45em}
 .busy .wax{transform:translate(-50%,-72%) rotate(-12deg);filter:drop-shadow(2px 9px 6px #4f261c44)}
@@ -63,8 +65,9 @@ p{line-height:1.45;font-size:15px;margin:0;color:var(--wax);min-height:1.45em}
     <form method="post" autocomplete="off">
       <img class="wax" src="seal.webp" alt="">
       <h2>有些故事，只想讲给你听。</h2>
+      <div class="hint" id="hint">我们回忆最多的空间</div>
       <div class="field">
-        <input type="password" id="secret" placeholder="我们之间的秘密" aria-label="我们之间的秘密" autocorrect="off" spellcheck="false" autocapitalize="none" required maxlength="512" autocomplete="off">
+        <input type="password" id="secret" inputmode="numeric" enterkeyhint="go" placeholder="八位数字" aria-label="八位数字密码" aria-describedby="hint" autocorrect="off" spellcheck="false" autocapitalize="none" required maxlength="8" autocomplete="off">
         <button aria-label="拆信" type="submit"><svg viewBox="0 0 34 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11h29m-10-8 10 8-10 8"/></svg></button>
       </div>
       <label><input id="keep" type="checkbox">在这台设备上记住我</label>
@@ -73,6 +76,6 @@ p{line-height:1.45;font-size:15px;margin:0;color:var(--wax);min-height:1.45em}
     </form>
   </div>
 </main>
-<script src="read-964a11fdf4f4dd3d51e73d9a.js"></script>
+<script src="read-46796a572534455782d43282.js"></script>
 </body>
 </html>

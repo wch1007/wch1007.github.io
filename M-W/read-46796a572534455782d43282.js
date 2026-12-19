@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const config = {"id":"964a11fdf4f4dd3d51e73d9a","salt":"c+VjLS2kQY7+QirDMvSxIlk282FR62d+","rounds":2100000,"box":"CUqRIBNKf2RXhTd+h03UF2S9EtLbNmMUf9n8ZG9Te+KQNloca2Mec+B3fYEeErlv6n9hD7oancSe0ycn","length":19825657,"parts":13,"size":1572864};
+  const config = {"id":"46796a572534455782d43282","salt":"UkDre89Ap/LehzKMvikWjHz3P72qELTJ","rounds":2100000,"box":"lmmYWIoNIBd9fO4HgVdQTv4J/LNeAgq3/bc8bPoG8UDyXcrS+gm10Hnoou0YwFSNtY/O2liiMDMj/N0W","length":19825657,"parts":13,"size":1572864};
   const form = document.querySelector('form');
   const field = document.getElementById('secret');
   const keep = document.getElementById('keep');
@@ -138,8 +138,30 @@
     }
   }
 
+  const pinText = text => text.normalize('NFKC').replace(/\s/g, '');
+  field.addEventListener('input', () => {
+    const digits = pinText(field.value).replace(/[^0-9]/g,'');
+    if (digits !== field.value) field.value = digits;
+    if (!busy) {form.className = ''; note.textContent = ''}
+  });
+  field.addEventListener('paste', event => {
+    const text = event.clipboardData?.getData('text');
+    if (!text) return;
+    const digits = pinText(text);
+    if (/^[0-9]{8}$/.test(digits)) {
+      event.preventDefault();
+      field.value = digits;
+      field.dispatchEvent(new Event('input'));
+    }
+  });
+
   async function open(key) {
     if (busy || !works) return;
+    if (!key && !/^[0-9]{8}$/.test(field.value)) {
+      note.textContent = '一共是八位数字哦。';
+      field.focus();
+      return;
+    }
     busy = true;
     const saved = !!key;
     const remember = saved || keep.checked;
@@ -164,10 +186,10 @@
       }
       await read(html,retained);
     } catch (err) {
-      const bad = usingPass && err.name === 'OperationError';
+      const bad = usingPass && ['OperationError','DataError'].includes(err.name);
       form.className = 'mistake';
       button.disabled = keep.disabled = field.readOnly = false;
-      note.textContent = bad ? '再想想呢，我等你呀。' : '信还没送到，刷新再试一次吧。';
+      note.textContent = bad ? '再想想呀，八位数字。' : '信还没送到，刷新再试一次吧。';
       if (bad) field.focus();
       busy = false;
     }
