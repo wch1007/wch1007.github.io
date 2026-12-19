@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const config = {"id":"46796a572534455782d43282","salt":"UkDre89Ap/LehzKMvikWjHz3P72qELTJ","rounds":2100000,"box":"lmmYWIoNIBd9fO4HgVdQTv4J/LNeAgq3/bc8bPoG8UDyXcrS+gm10Hnoou0YwFSNtY/O2liiMDMj/N0W","length":19825657,"parts":13,"size":1572864};
+  const config = {"id":"b200f3fff7202e6f6aaed050","salt":"hZT7Ucu/DTKdyWqt19+BThpcKm8OVrSi","rounds":2100000,"box":"U0bGdfjI4hyZyEx4sPTGNybVJ1RrOyuVCfKz6znq65r1Yex+CTRbUcMDXAnCZgbb1zKWUSv46DJyX+pI","length":19826076,"parts":13,"size":1572864,"device":"46796a572534455782d43282"};
   const form = document.querySelector('form');
   const field = document.getElementById('secret');
   const keep = document.getElementById('keep');
@@ -26,10 +26,10 @@
         tx.oncomplete = () => {store.close(); resolve(read && read.result)};
         tx.onabort = tx.onerror = () => {store.close(); reject(new Error('storage'))};
         try {
-          if (op === 'get') read = entries.get(config.id);
+          if (op === 'get') read = entries.get(config.device || config.id);
           else {
             entries.clear();
-            if (op === 'put') entries.put(key, config.id);
+            if (op === 'put') entries.put(key, config.device || config.id);
           }
         } catch (err) {store.close(); reject(err)}
       };
